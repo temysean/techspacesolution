@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="JAMB 300+ Score Preparation App — personalised study plans, past questions and performance tracker for Nigerian students"/>
+<title>JAMB 300+ Prep | Score Higher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-logo">
+      <span class="logo-j">J</span><span class="logo-amb">AMB</span>
+      <span class="logo-300">300<sup>+</sup></span>
+    </div>
+    <p class="splash-sub">Nigeria's smartest JAMB prep app</p>
+    <div class="splash-features">
+      <span>Past Questions 2014–2024</span>
+      <span class="dot">·</span>
+      <span>Personalised Plans</span>
+      <span class="dot">·</span>
+      <span>Score Tracker</span>
+    </div>
+    <button class="btn-start" onclick="hideSplash()">Get started →</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+
+  <!-- SIDEBAR NAV -->
+  <aside id="sidebar">
+    <div class="sidebar-brand">
+      <span class="logo-j">J</span><span class="logo-amb">AMB</span><span class="logo-300">300<sup>+</sup></span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-page="setup" onclick="goPage('setup',this)">
+        <i class="nav-icon">👤</i><span>Profile</span>
+      </button>
+      <button class="nav-btn" data-page="plan" onclick="goPage('plan',this)">
+        <i class="nav-icon">📅</i><span>Study Plan</span>
+      </button>
+      <button class="nav-btn" data-page="practice" onclick="goPage('practice',this)">
+        <i class="nav-icon">✏️</i><span>Practice</span>
+      </button>
+      <button class="nav-btn" data-page="progress" onclick="goPage('progress',this)">
+        <i class="nav-icon">📊</i><span>Progress</span>
+      </button>
+      <button class="nav-btn" data-page="syllabus" onclick="goPage('syllabus',this)">
+        <i class="nav-icon">📚</i><span>Syllabus</span>
+      </button>
+      <button class="nav-btn" data-page="tips" onclick="goPage('tips',this)">
+        <i class="nav-icon">💡</i><span>Tips</span>
+      </button>
+    </nav>
+    <div class="sidebar-score" id="sidebar-score">
+      <div class="ss-label">Projected score</div>
+      <div class="ss-val" id="ss-projected">—</div>
+    </div>
+  </aside>
+
+  <!-- MOBILE TOP BAR -->
+  <div class="mobile-topbar">
+    <div class="sidebar-brand small">
+      <span class="logo-j">J</span><span class="logo-amb">AMB</span><span class="logo-300">300<sup>+</sup></span>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open menu">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <button class="nav-btn active" data-page="setup" onclick="goPage('setup',this);closeMobileMenu()">👤 Profile</button>
+    <button class="nav-btn" data-page="plan" onclick="goPage('plan',this);closeMobileMenu()">📅 Study Plan</button>
+    <button class="nav-btn" data-page="practice" onclick="goPage('practice',this);closeMobileMenu()">✏️ Practice</button>
+    <button class="nav-btn" data-page="progress" onclick="goPage('progress',this);closeMobileMenu()">📊 Progress</button>
+    <button class="nav-btn" data-page="syllabus" onclick="goPage('syllabus',this);closeMobileMenu()">📚 Syllabus</button>
+    <button class="nav-btn" data-page="tips" onclick="goPage('tips',this);closeMobileMenu()">💡 Tips</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+    <!-- ════ PAGE: PROFILE SETUP ════ -->
+    <div id="page-setup" class="page active">
+      <div class="page-header">
+        <h1>Your JAMB Profile</h1>
+        <p>Tell us about yourself so we can build a study plan made just for you</p>
+      </div>
+
+      <div id="setup-form-wrap">
+        <form id="setup-form" onsubmit="generateAll(event)">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Full Name</label>
+              <input type="text" id="inp-name" placeholder="Enter your full name" required/>
+            </div>
+            <div class="form-group">
+              <label>Course Category</label>
+              <select id="inp-category" onchange="updateCourses()" required>
+                <option value="">Choose category</option>
+                <option value="science">Sciences</option>
+                <option value="art">Arts / Humanities</option>
+                <option value="commercial">Commercial / Social Sciences</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Desired Course</label>
+              <select id="inp-course" onchange="updateSubjects()" required>
+                <option value="">Select category first</option>
+              </select>
+            </div>
+            <div class="form-group full" id="subjects-wrap" style="display:none">
+              <label>Your JAMB Subjects</label>
+              <div class="chips" id="subjects-chips"></div>
+            </div>
+            <div class="form-group">
+              <label>Target Score</label>
+              <select id="inp-target">
+                <option value="300">300 – 320</option>
+                <option value="320">320 – 340</option>
+                <option value="340">340 – 360</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Weeks Until JAMB</label>
+              <select id="inp-weeks">
+                <option value="4">4 weeks</option>
+                <option value="8" selected>8 weeks</option>
+                <option value="12">12 weeks</option>
+                <option value="16">16 weeks</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Daily Study Hours</label>
+              <select id="inp-hours">
+                <option value="2">2 hours/day</option>
+                <option value="3" selected>3 hours/day</option>
+                <option value="4">4 hours/day</option>
+                <option value="6">6 hours/day</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Current Level (self-rated)</label>
+              <select id="inp-level">
+                <option value="1">Beginner — starting fresh</option>
+                <option value="2" selected>Intermediate — some knowledge</option>
+                <option value="3">Advanced — mostly revision</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="assess-section" style="display:none">
+            <div class="section-divider"><span>Rate yourself in each subject</span></div>
+            <div id="assess-grid" class="assess-grid"></div>
+          </div>
+
+          <button type="submit" class="btn-primary full-w">Build my personalised plan →</button>
+        </form>
+      </div>
+
+      <div id="profile-card" style="display:none">
+        <div class="profile-hero">
+          <div class="profile-avatar" id="pf-avatar"></div>
+          <div class="profile-info">
+            <h2 id="pf-name"></h2>
+            <p id="pf-course"></p>
+            <div class="chips" id="pf-chips"></div>
+          </div>
+          <button class="btn-outline small" onclick="editProfile()">Edit profile</button>
+        </div>
+        <div class="metrics-row" id="pf-metrics"></div>
+        <div class="profile-assess" id="pf-assess"></div>
+      </div>
+    </div>
+
+    <!-- ════ PAGE: STUDY PLAN ════ -->
+    <div id="page-plan" class="page">
+      <div class="page-header">
+        <h1>Your Study Plan</h1>
+        <p id="plan-headline">Complete your profile to generate your personalised plan</p>
+      </div>
+      <div id="plan-body"></div>
+    </div>
+
+    <!-- ════ PAGE: PRACTICE ════ -->
+    <div id="page-practice" class="page">
+      <div class="page-header">
+        <h1>Past Questions Practice</h1>
+        <p>Practise with real JAMB questions from 2014 – 2024</p>
+      </div>
+      <div class="practice-controls">
+        <div class="form-group">
+          <label>Subject</label>
+          <select id="pq-subject" onchange="loadQuestion()">
+            <option value="english">Use of English</option>
+            <option value="math">Mathematics</option>
+            <option value="biology">Biology</option>
+            <option value="chemistry">Chemistry</option>
+            <option value="physics">Physics</option>
+            <option value="economics">Economics</option>
+            <option value="government">Government</option>
+            <option value="literature">Literature in English</option>
+            <option value="accounting">Accounting</option>
+            <option value="commerce">Commerce</option>
+            <option value="geography">Geography</option>
+            <option value="history">History</option>
+            <option value="crk">Christian Religious Knowledge</option>
+            <option value="agric">Agricultural Science</option>
+            <option value="yoruba">Yoruba</option>
+            <option value="igbo">Igbo</option>
+            <option value="hausa">Hausa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Year</label>
+          <select id="pq-year" onchange="loadQuestion()">
+            <option>2024</option><option>2023</option><option>2022</option>
+            <option>2021</option><option>2020</option><option>2019</option>
+            <option>2018</option><option>2017</option><option>2016</option>
+            <option>2015</option><option>2014</option>
+          </select>
+        </div>
+        <div class="pq-stats" id="pq-stats">0 answered · 0% accuracy</div>
+      </div>
+
+      <div id="q-container"></div>
+      <div id="q-explain" class="explain-box hidden"></div>
+      <div class="q-nav">
+        <button class="btn-outline" onclick="loadQuestion()">Skip →</button>
+        <button class="btn-primary" onclick="loadQuestion()">Next question →</button>
+      </div>
+    </div>
+
+    <!-- ════ PAGE: PROGRESS ════ -->
+    <div id="page-progress" class="page">
+      <div class="page-header">
+        <h1>Your Progress</h1>
+        <p>Track your performance and projected JAMB score</p>
+      </div>
+      <div class="progress-hero">
+        <div class="score-donut-wrap">
+          <svg class="score-donut" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#1a1a2e" stroke-width="10"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#6C63FF" stroke-width="10"
+              stroke-dasharray="314" id="donut-arc" stroke-linecap="round"
+              style="transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset .6s"/>
+          </svg>
+          <div class="donut-center">
+            <div class="donut-score" id="donut-score">0</div>
+            <div class="donut-label">projected</div>
+          </div>
+        </div>
+        <div class="progress-summary">
+          <div class="prog-stat"><span class="ps-val" id="pr-answered">0</span><span class="ps-lbl">Questions done</span></div>
+          <div class="prog-stat"><span class="ps-val" id="pr-correct">0</span><span class="ps-lbl">Correct</span></div>
+          <div class="prog-stat"><span class="ps-val" id="pr-accuracy">0%</span><span class="ps-lbl">Accuracy</span></div>
+          <div class="prog-stat"><span class="ps-val" id="pr-streak">0🔥</span><span class="ps-lbl">Streak</span></div>
+        </div>
+      </div>
+      <div class="section-divider"><span>Performance by subject</span></div>
+      <div id="subj-breakdown"></div>
+      <div class="section-divider"><span>Areas to focus on</span></div>
+      <div id="weak-areas"></div>
+    </div>
+
+    <!-- ════ PAGE: SYLLABUS ════ -->
+    <div id="page-syllabus" class="page">
+      <div class="page-header">
+        <h1>JAMB Syllabus</h1>
+        <p>Official topics and learning objectives for every subject</p>
+      </div>
+      <div class="form-group" style="max-width:320px">
+        <label>Browse by subject</label>
+        <select id="syl-subject" onchange="renderSyllabus()">
+          <option value="english">Use of English</option>
+          <option value="math">Mathematics</option>
+          <option value="biology">Biology</option>
+          <option value="chemistry">Chemistry</option>
+          <option value="physics">Physics</option>
+          <option value="economics">Economics</option>
+          <option value="government">Government</option>
+          <option value="literature">Literature in English</option>
+          <option value="accounting">Accounting</option>
+          <option value="commerce">Commerce</option>
+          <option value="geography">Geography</option>
+          <option value="history">History</option>
+          <option value="crk">Christian Religious Knowledge</option>
+          <option value="agric">Agricultural Science</option>
+        </select>
+      </div>
+      <div id="syl-body"></div>
+    </div>
+
+    <!-- ════ PAGE: TIPS ════ -->
+    <div id="page-tips" class="page">
+      <div class="page-header">
+        <h1>JAMB Tips & Strategy</h1>
+        <p>Proven strategies from students who scored 300+</p>
+      </div>
+      <div id="tips-body"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
